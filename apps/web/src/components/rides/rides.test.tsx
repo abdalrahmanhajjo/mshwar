@@ -119,10 +119,14 @@ describe("asking verified drivers for a price", () => {
   });
   afterEach(() => {
     vi.unstubAllGlobals();
+    vi.useRealTimers();
     navigationMocks.search = "";
   });
 
   it("fills in the airport for an airport pickup and needs the flight number", async () => {
+    // The form refuses past pickups: hold the clock before the booked day.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-09-20T08:00:00Z"));
     const push = vi.spyOn(navigationMocks, "push");
     const calls = route([
       ["/api/v1/catalogue/destinations", [{ slug: "beirut", name: "Beirut", region: "Beirut", lat: 33.9, lng: 35.5 }]],
