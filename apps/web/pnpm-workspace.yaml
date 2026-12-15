@@ -7,3 +7,13 @@ allowBuilds:
   esbuild: true
   sharp: false
   unrs-resolver: false
+
+# Patched versions of build-time packages pulled in by @sentry/nextjs's bundler
+# plugin (Web Dependency Audit). Each range only lifts the vulnerable line.
+overrides:
+  "@sentry/bundler-plugins>glob": "^14.0.6"
+  "minimatch@>=11.0.0 <11.0.8": "^11.0.8"
+  "brace-expansion@>=4.0.0 <5.0.12": "^5.0.12"
+  "fast-uri@>=3.0.0 <3.1.9": "^3.1.9"
+  "source-map-js@>=1.0.0 <1.2.2": "^1.2.2"
+  "terser@>=5.0.0 <5.51.3": "^5.51.3"
