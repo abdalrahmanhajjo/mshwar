@@ -14,4 +14,4 @@ cryptography>=44.0.0
 # Shared rate-limit store (required when deployed; tests fall back to memory).
 redis>=5.0
 # Error reporting; inactive until SENTRY_DSN is set.
-sentry-sdk[fastapi]>=2.0
+sentry-sdk[fastapi]>=2.0,<3  # 3.x renamed init options (privacy settings would be dropped)
